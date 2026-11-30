@@ -24,7 +24,8 @@ python3 site.py       # the website: index.html, resume/index.html, img/<card>.w
 python3 mahespace.py  # the about page: about/index.html
 ```
 
-Then review with `git diff`, commit, and push; GitHub Pages publishes within
+Then update the "Latest update" line at the top of the repo's main
+`README.md`, review with `git diff`, commit, and push; GitHub Pages publishes within
 a minute or two.
 
 Needs Python 3 with Pillow and Playwright (`pip install pillow playwright`,
