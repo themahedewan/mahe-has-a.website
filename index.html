@@ -581,6 +581,17 @@
       display: flex;
       gap: 4px;
     }
+    .tabs .tablist {
+      display: contents;
+    }
+
+    /* the tab buttons sit in the same row as the about link */
+    a.tab {
+      text-decoration: none;
+    }
+    a.tab:hover {
+      color: var(--ink);
+    }
     .tab {
       appearance: none;
       border: 0;
@@ -1608,7 +1619,8 @@
 
     /* Touch screens: no hover, so the card buttons are always visible.
    Tablets (<=900px): two-column grid, hero stacks.
-   Very small phones (<=360px): nav name hidden so the tabs fit.
+   Narrow phones (<=400px): the name beside the nav logo is hidden so the
+   three tabs (work, resume, about) fit.
    Phones (<=600px): single column, tighter padding, and the hero and nav
    both a size up (the nav still shrinks to compact on scroll). */
     @media (hover:none) {
@@ -1629,12 +1641,9 @@
         justify-self: start;
       }
     }
-    @media (max-width:360px) {
+    @media (max-width:400px) {
       .site-nav .in {
         gap: 10px;
-      }
-      .tab {
-        padding: 6px 7px;
       }
       .mark-name {
         display: none;
@@ -1672,8 +1681,8 @@
         gap: 0;
       }
       .tab {
-        padding: 7px 12px;
-        font-size: 18px;
+        padding: 7px 8px;
+        font-size: 17px;
       }
       .site-nav.compact .mark {
         font-size: 15px;
@@ -1923,9 +1932,13 @@
   <nav class="site-nav" aria-label="Site">
     <div class="in">
       <a class="mark" href="/" data-go="work"><span class="logo-swap"><img class="logo logo-color" src="img/logo.webp" alt="" width="34" height="34"><img class="logo logo-mono" src="img/logo-mono.webp" alt="" width="34" height="34"></span><span class="mark-name">mahe dewan</span></a>
-      <div class="tabs" role="tablist" aria-label="Sections">
+      <!-- work / resume switch in place; "about" is a separate page (/about/) -->
+      <div class="tabs">
+      <div class="tablist" role="tablist" aria-label="Sections">
         <button class="tab" role="tab" id="t-work" data-tab="work" aria-controls="work" aria-selected="true">work</button>
         <button class="tab" role="tab" id="t-resume" data-tab="resume" aria-controls="resume" aria-selected="false" tabindex="-1">resume</button>
+      </div>
+        <a class="tab" href="/about/">about</a>
       </div>
     </div>
   </nav>
@@ -2627,7 +2640,7 @@
        between them and return to where you'd scrolled. Old "#resume" links still
        work. Arrow keys move between tabs. The active tab is mirrored on
        <body data-tab> for tab-specific styling. */
-    const tabs = [...document.querySelectorAll('.tab')];
+    const tabs = [...document.querySelectorAll('.tab[data-tab]')];   // "about" is a plain link to its own page, not a tab
     const panels = {
       work: document.getElementById('work'),
       reel: document.getElementById('t-reel') && document.getElementById('reel'),   // only when the reel tab is shown

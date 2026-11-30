@@ -21,7 +21,7 @@ python3 build.py      # full resume  -> out/Mahe_Dewan_Resume.html
 python3 one.py        # 1-page resume -> out/Mahe_Dewan_Resume_Letter.html
 python3 pdfs.py       # both HTML files -> out/Mahe_Dewan_CV.pdf (Legal, 2 pp) + out/Mahe_Dewan_Resume_Letter.pdf (Letter, 1 p)
 python3 site.py       # the website: index.html, resume/index.html, img/<card>.webp, copies the PDFs in
-python3 mahespace.py  # hidden page: about-mahespace/index.html
+python3 mahespace.py  # the about page: about/index.html
 ```
 
 Then review with `git diff`, commit, and push; GitHub Pages publishes within
@@ -41,7 +41,7 @@ then `playwright install chromium`).
 | `img2html.py` | Turns a still into a pure-HTML pixel mosaic, used for the hover "pixel pulse" on the project cards. |
 | `paths.py` | Where things live: `build/`, `build/out/`, and the site root. Every script imports it. |
 | `rebuild.sh` | Runs the whole chain in order. |
-| `mahespace.py` | The hidden 2006-style MaheSpace profile page with the draggable IM window. |
+| `mahespace.py` | The about page (/about): a 2006-style "MaheSpace" profile with the draggable IM window. |
 | `ff.css` | Schibsted Grotesk 400–700 as embedded `@font-face` CSS (@fontsource 5.3.0, SIL OFL). |
 | `ys.css` | Young Serif (OFL) embedded for the PDFs, plus the rules that set the accent phrases in it. |
 | `thumbs/` | Source stills for the project cards. |

@@ -10,8 +10,8 @@ Writes into the repo root (one level up from build/):
   Mahe_Dewan_Resume.pdf, Mahe_Dewan_CV.pdf   copied from build/out/
 
 Full rebuild, in order:  build.py -> one.py -> pdfs.py -> site.py
-then commit and push the repo. (The hidden MaheSpace page has its own
-script, mahespace.py.)
+then commit and push the repo. (The about page, /about, has its own
+script, mahespace.py; the nav's "about" tab links to it.)
 
 The output is meant to be readable by a person: markup is indented, CSS and
 JavaScript are split into commented sections, and bulky generated data
@@ -366,6 +366,9 @@ body[data-tab="resume"] .logo-swap .logo-mono{opacity:1}
 .site-nav .logo-swap{width:44px;height:44px;margin:-4px 0}
 .site-nav .logo-swap,.site-nav .tab{transition:opacity .35s ease,transform .35s ease,width .35s ease,height .35s ease,font-size .35s ease,padding .35s ease}
 .tabs{display:flex;gap:4px}
+.tabs .tablist{display:contents}   /* the tab buttons sit in the same row as the about link */
+a.tab{text-decoration:none}
+a.tab:hover{color:var(--ink)}
 .tab{appearance:none;border:0;background:none;font:inherit;font-size:19px;font-weight:400;color:var(--mute);padding:8px 15px;border-radius:8px;cursor:pointer}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{color:var(--bg);background:var(--ink);font-weight:500}
@@ -611,15 +614,16 @@ dialog.lb::backdrop{background:rgba(0,0,0,.86)}
 /* ---- Responsive -------------------------------------------------------- */
 /* Touch screens: no hover, so the card buttons are always visible.
    Tablets (<=900px): two-column grid, hero stacks.
-   Very small phones (<=360px): nav name hidden so the tabs fit.
+   Narrow phones (<=400px): the name beside the nav logo is hidden so the
+   three tabs (work, resume, about) fit.
    Phones (<=600px): single column, tighter padding, and the hero and nav
    both a size up (the nav still shrinks to compact on scroll). */
 @media (hover:none){.card-media .cta{opacity:1;transform:none}}
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr;gap:24px}.hero .about{justify-self:start}}
-@media (max-width:360px){.site-nav .in{gap:10px}.tab{padding:6px 7px}.mark-name{display:none}}
+@media (max-width:400px){.site-nav .in{gap:10px}.mark-name{display:none}}
 @media (max-width:600px){
 /* Phones: the whole hero (logo, last name, role line, summary) is 20% larger. */
-.hero h1{font-size:67px}.rotor{font-size:24px}.hero .about{font-size:20px}.card.wide{grid-template-columns:1fr}.card.wide .card-media{aspect-ratio:16/10}.card.wide .card-body h3{margin-top:12px}.site-nav .mark{gap:8px;font-size:18px}.site-nav .logo-swap{width:36px;height:36px}.tabs{gap:0}.tab{padding:7px 12px;font-size:18px}.site-nav.compact .mark{font-size:15px}.site-nav.compact .logo-swap{width:30px;height:30px}.site-nav.compact .tab{padding:6px 10px;font-size:15px}.bg-fx{--fade-sides:linear-gradient(#000,#000)}.site-nav .in,.work,.site-foot,.resume-tools{padding-left:16px;padding-right:16px}.work{padding-top:28px}.grid{grid-template-columns:1fr;gap:28px}.more-work{grid-template-columns:1fr}.ticker{gap:12px}.ticker-tag{font-size:11px;padding:4px 8px}.ticker.open .ticker-set{grid-template-columns:1fr}.site-foot .c{margin-left:0}}
+.hero h1{font-size:67px}.rotor{font-size:24px}.hero .about{font-size:20px}.card.wide{grid-template-columns:1fr}.card.wide .card-media{aspect-ratio:16/10}.card.wide .card-body h3{margin-top:12px}.site-nav .mark{gap:8px;font-size:18px}.site-nav .logo-swap{width:36px;height:36px}.tabs{gap:0}.tab{padding:7px 8px;font-size:17px}.site-nav.compact .mark{font-size:15px}.site-nav.compact .logo-swap{width:30px;height:30px}.site-nav.compact .tab{padding:6px 10px;font-size:15px}.bg-fx{--fade-sides:linear-gradient(#000,#000)}.site-nav .in,.work,.site-foot,.resume-tools{padding-left:16px;padding-right:16px}.work{padding-top:28px}.grid{grid-template-columns:1fr;gap:28px}.more-work{grid-template-columns:1fr}.ticker{gap:12px}.ticker-tag{font-size:11px;padding:4px 8px}.ticker.open .ticker-set{grid-template-columns:1fr}.site-foot .c{margin-left:0}}
 
 /* ---- Reduced motion ---------------------------------------------------- */
 /* No sliding ticker (reviews show as a wrapped list), no transitions. The
@@ -663,7 +667,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
    between them and return to where you'd scrolled. Old "#resume" links still
    work. Arrow keys move between tabs. The active tab is mirrored on
    <body data-tab> for tab-specific styling. */
-const tabs = [...document.querySelectorAll('.tab')];
+const tabs = [...document.querySelectorAll('.tab[data-tab]')];   // "about" is a plain link to its own page, not a tab
 const panels = {
   work: document.getElementById('work'),
   reel: document.getElementById('t-reel') && document.getElementById('reel'),   // only when the reel tab is shown
@@ -1409,9 +1413,13 @@ page = f'''<!DOCTYPE html>
   <nav class="site-nav" aria-label="Site">
     <div class="in">
       <a class="mark" href="/" data-go="work"><span class="logo-swap"><img class="logo logo-color" src="img/logo.webp" alt="" width="34" height="34"><img class="logo logo-mono" src="img/logo-mono.webp" alt="" width="34" height="34"></span><span class="mark-name">mahe dewan</span></a>
-      <div class="tabs" role="tablist" aria-label="Sections">
+      <!-- work / resume switch in place; "about" is a separate page (/about/) -->
+      <div class="tabs">
+      <div class="tablist" role="tablist" aria-label="Sections">
         <button class="tab" role="tab" id="t-work" data-tab="work" aria-controls="work" aria-selected="true">work</button>
 {'        <button class="tab" role="tab" id="t-reel" data-tab="reel" aria-controls="reel" aria-selected="false" tabindex="-1">reel</button>' + chr(10) if SHOW_REEL else ''}        <button class="tab" role="tab" id="t-resume" data-tab="resume" aria-controls="resume" aria-selected="false" tabindex="-1">resume</button>
+      </div>
+        <a class="tab" href="/about/">about</a>
       </div>
     </div>
   </nav>

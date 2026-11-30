@@ -1,4 +1,4 @@
-"""Builds the hidden /about-mahespace page.
+"""Builds the about page, /about (the "about" tab on the main site).
 
 An about-me page styled closely on a 2006 social-network profile, rebranded
 "MaheSpace" (own name, own logo, tagline "a place for hiring Mahe"; no real
@@ -10,17 +10,17 @@ It also has a working "MaheSpaceIM" chat window: drag it by the title bar,
 minimize it (button or double-click), close it, and reopen it from the tab
 or the "Instant Message" link. Visitors' messages get canned replies.
 
-Hidden for now: nothing links here and search engines are told not to index
-it. Parked as an idea to come back to.
+The header carries the site's own work / resume / about tabs, drawn as
+2006-style tabs, so it works as part of the site.
 
-Run: python3 build/mahespace.py  -> about-mahespace/index.html
+Run: python3 build/mahespace.py  -> about/index.html
 """
 import os, html
 from paths import SITE
 e = html.escape
 
-OUT = os.path.join(SITE, 'about-mahespace', 'index.html')
-URL = 'http://www.mahe-has-a.website/about-mahespace'
+OUT = os.path.join(SITE, 'about', 'index.html')
+URL = 'http://www.mahe-has-a.website/about'
 EMAIL = 'mahedewan@gmail.com'
 LINKEDIN = 'https://linkedin.com/in/mahedewan'
 
@@ -145,10 +145,16 @@ page = f'''<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=820">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="About Mahe Dewan, Emmy Award-winning technical artist and virtual production specialist. In your extended network since 2006.">
+  <meta property="og:title" content="MaheSpace.com | Mahe">
+  <meta property="og:image" content="https://mahe-has-a.website/img/og-logo.jpg">
+  <meta property="og:url" content="https://mahe-has-a.website/about/">
+  <meta name="twitter:card" content="summary_large_image">
   <base href="/">
   <title>MaheSpace.com | Mahe</title>
   <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <style>
 /* ---- Page ---- */
 body{{margin:0;background:#e5e5e5;font-family:Verdana,Geneva,Arial,sans-serif;font-size:12px;color:#000}}
@@ -157,7 +163,8 @@ a:hover{{text-decoration:underline}}
 .wrap{{width:800px;margin:0 auto;background:#fff;padding-bottom:10px}}
 
 /* ---- Header band + nav strip ---- */
-.top{{background:#003399;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 12px}}
+.top{{background:#003399;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 12px}}
+.topr{{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;padding-top:8px}}
 .brand{{color:#fff;text-decoration:none;display:flex;align-items:center;gap:7px}}
 .brand:hover{{text-decoration:none}}
 .brand img{{height:38px}}
@@ -168,10 +175,13 @@ a:hover{{text-decoration:underline}}
 .srch form{{display:flex;gap:4px;align-items:center;justify-content:flex-end}}
 .srch input[type=text]{{font:11px Verdana,sans-serif;width:160px;padding:1px 2px;border:1px solid #7f9db9}}
 .srch button{{font:11px Verdana,sans-serif;padding:0 6px}}
-.srch .opts{{margin-top:3px}}
-.srch .opts label{{margin-left:6px}}
-.srch .help{{margin-top:3px}}
+.srch .help{{margin-left:10px}}
 .srch .help a{{color:#fff}}
+/* Site tabs: glossy rounded-top tabs resting on the menu bar below */
+.sitetabs{{display:flex;gap:3px}}
+.sitetabs a{{display:block;padding:5px 16px 4px;font:bold 12px Arial,Helvetica,sans-serif;color:#dfe9fb;text-decoration:none;border:1px solid #6f95d6;border-bottom:0;border-radius:6px 6px 0 0;background:linear-gradient(#4f7fd0,#2552ad)}}
+.sitetabs a:hover{{color:#fff;background:linear-gradient(#6a94dd,#3463bf);text-decoration:none}}
+.sitetabs a[aria-current]{{color:#fff;background:#7aa7d9;border-color:#9cbfe8;text-shadow:0 1px #3d6aa8;padding-bottom:5px;margin-bottom:-1px}}
 .nav{{background:linear-gradient(#7aa7d9,#5b8ccc);border-top:1px solid #9cbfe8;border-bottom:1px solid #3d6aa8;padding:5px 6px;text-align:center;color:#fff;font:13px Arial,Helvetica,sans-serif}}
 .nav a{{color:#fff;padding:0 3px}}
 
@@ -281,12 +291,18 @@ td.lab{{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}}
   <!-- ===== Header ===== -->
   <div class="top">
     <a class="brand" href="/"><img src="img/logo.webp" alt=""><b>MaheSpace<i>.com</i><small>a place for hiring Mahe</small></b></a>
-    <div class="srch">
-      <form action="https://www.google.com/search" target="_blank">
-        <span>Search:</span><input type="text" name="q" value="Mahe Dewan" aria-label="Search"><button type="submit">Search</button>
-      </form>
-      <div class="opts"><label><input type="radio" name="w" checked> MaheSpace</label><label><input type="radio" name="w"> Web</label><label><input type="radio" name="w"> Music</label></div>
-      <div class="help"><a href="mailto:{EMAIL}">Help</a> | <a href="/">SignOut</a></div>
+    <div class="topr">
+      <div class="srch">
+        <form action="https://www.google.com/search" target="_blank">
+          <span>Search:</span><input type="text" name="q" value="Mahe Dewan" aria-label="Search"><button type="submit">Search</button>
+          <span class="help"><a href="mailto:{EMAIL}">Help</a> | <a href="/">SignOut</a></span>
+        </form>
+      </div>
+      <!-- The main site's tabs, 2006 style: they sit on the blue menu bar, and the
+           current one (about) is the same color as the bar so they join up -->
+      <nav class="sitetabs" aria-label="Site">
+        <a href="/">work</a><a href="/resume/">resume</a><a href="/about/" aria-current="page">about</a>
+      </nav>
     </div>
   </div>
   <div class="nav">{nav}</div>
@@ -324,7 +340,7 @@ td.lab{{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}}
         </ul>
       </div>
 
-      <div class="urlbox"><b>MaheSpace URL:</b><a href="/about-mahespace">{e(URL)}</a></div>
+      <div class="urlbox"><b>MaheSpace URL:</b><a href="/about/">{e(URL)}</a></div>
 
       <div class="box"><h3>Mahe’s Interests</h3><table class="tbl">{interests}</table></div>
       <div class="box"><h3>Mahe’s Details</h3><table class="tbl">{details}</table></div>
@@ -370,7 +386,7 @@ td.lab{{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}}
   </div>
 
   <div class="foot">
-    <a href="/">About</a> | <a href="/">Work</a> | <a href="/resume/">Resume</a> | <a href="mailto:{EMAIL}">Contact Mahe</a> | {ext(LINKEDIN, 'LinkedIn')}
+    <a href="/about/">About</a> | <a href="/">Work</a> | <a href="/resume/">Resume</a> | <a href="mailto:{EMAIL}">Contact Mahe</a> | {ext(LINKEDIN, 'LinkedIn')}
     <p>© 2003-2026 MaheSpace.com. All Rights Reserved. (Not really. It’s mahe-has-a.website.)</p>
   </div>
 </div>
