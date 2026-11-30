@@ -1,0 +1,4 @@
+# In-between build files (resume HTML, freshly printed PDFs); the published
+# PDFs are copied into the site root by site.py
+out/
+__pycache__/
