@@ -123,6 +123,10 @@ comments = ''.join(
     f'<tr><td class="who"><a href="/">{e(w)}</a>{AVATAR}</td><td class="txt"><b class="when"></b><p>{e(q)}</p></td></tr>'
     for q, w in COMMENTS)
 
+# Rows for the "UNDER CONSTRUCTION" overlay: each row is the phrase repeated
+# (twice the length needed, for a seamless loop)
+UC_ROWS = ''.join('<div class="uc-row">' + 'UNDER CONSTRUCTION \u2022 ' * 16 + '</div>' for _ in range(16))
+
 # The classic menu bar, every item pointed somewhere real on the site
 # (Classifieds -> the resume, since he's for hire; Music -> the Top 8)
 NAV = [('Home', '/'), ('Browse', '/'), ('Search', 'https://www.google.com/search?q=Mahe+Dewan'), ('Invite', f'mailto:?subject=Check%20out%20Mahe&body={URL}'),
@@ -242,6 +246,19 @@ td.lab{{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}}
 
 .foot{{text-align:center;font-size:10px;margin:24px 10px 6px;padding-top:12px;border-top:1px solid #ccc}}
 .foot p{{margin:6px 0 0;color:#666}}
+
+/* ---- "UNDER CONSTRUCTION" overlay ----
+   Faint diagonal rows of repeating text over the whole page, very 2006.
+   Fixed to the window (the page scrolls underneath), ignores clicks
+   (pointer-events:none), and sits under the IM window so chat stays clear.
+   Each row holds the phrase twice over, so sliding it by exactly half its
+   width loops seamlessly; every other row drifts the other way. */
+.uc{{position:fixed;inset:0;z-index:40;overflow:hidden;pointer-events:none}}
+.uc-rows{{position:absolute;left:-50%;top:-50%;width:200%;height:200%;display:flex;flex-direction:column;justify-content:space-around;transform:rotate(-18deg)}}
+.uc-row{{white-space:nowrap;font:900 46px/1 Impact,"Arial Black",Arial,sans-serif;letter-spacing:.04em;color:rgba(255,102,0,.13);animation:uc 60s linear infinite}}
+.uc-row:nth-child(even){{animation-direction:reverse;color:rgba(0,51,153,.1)}}
+@keyframes uc{{to{{transform:translateX(-50%)}}}}
+@media (prefers-reduced-motion:reduce){{.uc-row{{animation:none}}}}
 
 /* ---- IM chat window (XP-style) ---- */
 .im{{position:fixed;z-index:50;width:376px;font:12px Tahoma,Verdana,sans-serif;background:#fff;border:1px solid #0831d9;border-radius:7px 7px 0 0;box-shadow:2px 3px 10px rgba(0,0,0,.35)}}
@@ -384,6 +401,9 @@ td.lab{{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}}
     <p>© 2003-2026 About Mahe. All Rights Reserved. (Not really. It’s mahe-has-a.website.)</p>
   </div>
 </div>
+
+<!-- ===== "UNDER CONSTRUCTION" overlay (decorative, see CSS) ===== -->
+<div class="uc" aria-hidden="true"><div class="uc-rows">{UC_ROWS}</div></div>
 
 <!-- ===== IM chat window ===== -->
 <section class="im" id="im" role="dialog" aria-label="IM chat with mahe">
