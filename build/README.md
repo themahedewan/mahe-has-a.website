@@ -42,7 +42,7 @@ then `playwright install chromium`).
 | `img2html.py` | Turns a still into a pure-HTML pixel mosaic, used for the hover "pixel pulse" on the project cards. |
 | `paths.py` | Where things live: `build/`, `build/out/`, and the site root. Every script imports it. |
 | `rebuild.sh` | Runs the whole chain in order. |
-| `mahespace.py` | The about page (/about): a 2006-style "MaheSpace" profile with the draggable IM window. |
+| `mahespace.py` | The about page (/about): a 2006-style "MaheSpace" profile with the draggable IM chat window. |
 | `ff.css` | Schibsted Grotesk 400–700 as embedded `@font-face` CSS (@fontsource 5.3.0, SIL OFL). |
 | `ys.css` | Young Serif (OFL) embedded for the PDFs, plus the rules that set the accent phrases in it. |
 | `thumbs/` | Source stills for the project cards. |
