@@ -3,8 +3,8 @@
 Portfolio and resume of Mahe Dewan, Emmy Award-winning technical artist and
 virtual production specialist. Live at **[mahe-has-a.website](https://mahe-has-a.website)**.
 
-**Latest update (Dec 2, 2026):** About page cleanup: the URL box is gone, the chat
-window is now just "IM", and its MaheSpace menu item is removed.
+**Latest update (Dec 2, 2026):** The about page's Comment links now start an email
+with the subject "From Your Website…".
 
 ## What's here
 

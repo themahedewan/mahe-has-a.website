@@ -372,7 +372,7 @@ td.lab{{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}}
       <div class="obox cmt">
         <h3>Mahe’s Friends Comments</h3>
         <div class="in">
-          <p class="count">Displaying <span style="color:#ff6600">{len(COMMENTS)}</span> of <span style="color:#ff6600">{len(COMMENTS)}</span> comments ( <a href="mailto:{EMAIL}?subject=MaheSpace%20comment">Add Comment</a> )</p>
+          <p class="count">Displaying <span style="color:#ff6600">{len(COMMENTS)}</span> of <span style="color:#ff6600">{len(COMMENTS)}</span> comments ( <a href="mailto:{EMAIL}?subject=From%20Your%20Website%E2%80%A6">Add Comment</a> )</p>
           <table>{comments}</table>
         </div>
       </div>
@@ -399,7 +399,7 @@ td.lab{{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}}
     <div class="im-who">
       <img src="img/mahe.webp" alt="">
       <span class="nm"><i></i>mahe</span>
-      <span class="links"><a href="#" id="im-top">View Profile</a>| <a href="mailto:{EMAIL}">Send Mail</a>| <a href="mailto:{EMAIL}?subject=MaheSpace%20comment">Comment</a></span>
+      <span class="links"><a href="#" id="im-top">View Profile</a>| <a href="mailto:{EMAIL}">Send Mail</a>| <a href="mailto:{EMAIL}?subject=From%20Your%20Website%E2%80%A6">Comment</a></span>
     </div>
     <div class="im-log" id="im-log" aria-live="polite">
       <p><span class="me">mahe:</span> woo!</p><p><span class="you">you:</span> woo!</p>
