@@ -85,22 +85,17 @@ a{{color:inherit}}
 .note{{font-size:13px;line-height:1.35;margin:4px 0 14px}}
 .note a{{color:#1a55d6}}
 
-/* Button row: two big buttons with a contrast toggle between them */
+/* Button row: two big buttons with the half-filled square between them (decoration only) */
 .btns{{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:stretch}}
 .btns a{{display:grid;place-items:center;background:var(--btn);color:#fff;text-decoration:none;font-weight:600;font-size:19px;letter-spacing:.3px;padding:16px 6px}}
-.btns button{{appearance:none;border:0;background:none;cursor:pointer;display:grid;place-items:center}}
-.btns button svg{{width:38px;height:38px}}
+.btns .sq{{display:grid;place-items:center}}
+.btns .sq svg{{width:38px;height:38px}}
 
 /* Bottom bar */
 .foot{{background:var(--bar);color:#fff;display:flex;align-items:center;gap:22px;padding:16px 18px calc(env(safe-area-inset-bottom) + 18px)}}
 .foot .em{{flex:1;text-decoration:none;font-size:17px}}
 .foot a svg{{width:30px;height:30px;display:block}}
 
-/* Contrast toggle (the half-filled square): flips the card to dark */
-body.dark .app{{--bg:#111;--ink:#fff}}
-body.dark .btns button svg rect{{stroke:#fff}}
-body.dark .btns button svg path{{fill:#fff}}
-body.dark .note a{{color:#7fb0ff}}
 
 @media (max-width:360px){{.term{{font-size:38px}}.role,.name{{font-size:27px}}.clock{{font-size:54px}}}}
 </style>
@@ -129,7 +124,7 @@ body.dark .note a{{color:#7fb0ff}}
 
   <nav class="btns">
     <a href="/">WORK</a>
-    <button type="button" id="contrast" aria-label="Switch light or dark"><svg viewBox="0 0 38 38" aria-hidden="true"><rect x="2" y="2" width="34" height="34" fill="none" stroke="#000" stroke-width="3"/><path d="M19 2h17v34H19z"/></svg></button>
+    <span class="sq" aria-hidden="true"><svg viewBox="0 0 38 38"><rect x="2" y="2" width="34" height="34" fill="none" stroke="#000" stroke-width="3"/><path d="M19 2h17v34H19z"/></svg></span>
     <a href="/resume/">RESUME</a>
   </nav>
 
@@ -161,8 +156,6 @@ body.dark .note a{{color:#7fb0ff}}
   const step = () => {{ b1.style.backgroundColor = C[k % C.length]; b2.style.backgroundColor = C[(k + 2) % C.length]; k++; }};
   step(); setInterval(step, 4000);
 
-  // Contrast toggle
-  document.getElementById('contrast').addEventListener('click', () => document.body.classList.toggle('dark'));
 }})();
 </script>
 </body>
