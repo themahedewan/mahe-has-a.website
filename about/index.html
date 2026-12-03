@@ -132,7 +132,9 @@ td.lab{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}
 @media (prefers-reduced-motion:reduce){.uc-row{animation:none}}
 
 /* ---- IM chat window (XP-style) ---- */
-.im{position:fixed;z-index:50;width:376px;font:12px Tahoma,Verdana,sans-serif;background:#fff;border:1px solid #0831d9;border-radius:7px 7px 0 0;box-shadow:2px 3px 10px rgba(0,0,0,.35)}
+/* Drawn at 90% size: scaled from its top-left corner, so dragging and
+   placement (which use the on-screen size) stay accurate */
+.im{position:fixed;z-index:50;transform:scale(.9);transform-origin:0 0;width:376px;font:12px Tahoma,Verdana,sans-serif;background:#fff;border:1px solid #0831d9;border-radius:7px 7px 0 0;box-shadow:2px 3px 10px rgba(0,0,0,.35)}
 .im[hidden]{display:none}
 .im-title{display:flex;align-items:center;gap:6px;height:28px;padding:0 4px 0 6px;border-radius:6px 6px 0 0;color:#fff;font-weight:bold;font-size:13px;
   background:linear-gradient(#3d95ff 0%,#0a62e8 12%,#0a5bdc 50%,#0750d0 88%,#0844b8 100%);cursor:move;user-select:none;touch-action:none;text-shadow:1px 1px #0a2a7a}
@@ -363,7 +365,7 @@ td.lab{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}
   // ---- IM window: drag, minimize, close, reopen ----
   const im = document.getElementById('im'), bar = document.getElementById('im-drag'), tab = document.getElementById('im-tab');
   const place = (x, y) => {
-    const w = im.offsetWidth, h = im.offsetHeight;
+    const r = im.getBoundingClientRect(), w = r.width, h = r.height;   // on-screen (scaled) size
     x = Math.max(0, Math.min(innerWidth - w, x)); y = Math.max(0, Math.min(innerHeight - 28, y));
     im.style.left = x + 'px'; im.style.top = y + 'px';
   };

@@ -3,8 +3,7 @@
 Portfolio and resume of Mahe Dewan, Emmy Award-winning technical artist and
 virtual production specialist. Live at **[mahe-has-a.website](https://mahe-has-a.website)**.
 
-**Latest update (Dec 2, 2026):** New hidden page at /bc-id: "My Mahe ID", a parody
-phone ID card with a live clock, made for mobile.
+**Latest update (Dec 3, 2026):** The about page's IM chat window is now 10% smaller.
 
 ## What's here
 
