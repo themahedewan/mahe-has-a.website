@@ -96,7 +96,7 @@ body{{background:#e9e9ee;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Te
    crossing. At each end it overshoots the
    screen edge by about half a digit (.35em), so the first digit is cut off on
    the left and the last digit on the right. */
-.clock{{position:absolute;left:0;top:50%;animation:pingpong 3.5s linear infinite alternate;font-size:66px;font-weight:300;letter-spacing:1px;color:#fff;
+.clock{{position:absolute;left:0;top:50%;animation:pingpong 3.5s linear infinite alternate;font-size:66px;font-weight:500;letter-spacing:1px;color:#fff;
   -webkit-text-stroke:1.5px #888;paint-order:stroke fill;font-variant-numeric:tabular-nums;white-space:nowrap}}
 @keyframes pingpong{{from{{left:0;transform:translate(-.35em,-50%)}}to{{left:100%;transform:translate(calc(-100% + .35em),-50%)}}}}
 
