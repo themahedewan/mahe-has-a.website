@@ -3,9 +3,8 @@
 Portfolio and resume of Mahe Dewan, Emmy Award-winning technical artist and
 virtual production specialist. Live at **[mahe-has-a.website](https://mahe-has-a.website)**.
 
-**Latest update (Dec 3, 2026):** The about page's profile details now read New Media
-Artist, Creative Techie, Photog, 10 years experience, Brooklyn, NY, and
-"Online (probably) Now!"
+**Latest update (Dec 3, 2026):** The about page's "years experience" now counts up
+automatically from 2015 (11 years as of 2026).
 
 ## What's here
 

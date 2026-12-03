@@ -15,13 +15,14 @@ The header carries the site's own work / resume / about tabs, drawn as
 
 Run: python3 build/mahespace.py  -> about/index.html
 """
-import os, html
+import os, html, datetime
 from paths import SITE
 e = html.escape
 
 OUT = os.path.join(SITE, 'about', 'index.html')
 URL = 'http://www.mahe-has-a.website/about'   # shared by the Invite / Forward to Friend emails
 EMAIL = 'mahedewan@gmail.com'
+CAREER_START = 2015   # first year working professionally; "N years experience" counts from here
 LINKEDIN = 'https://linkedin.com/in/mahedewan'
 
 # ---- Content (edit here). Lorem ipsum marks text still to be written. ----
@@ -342,7 +343,7 @@ td.lab{{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}}
           New Media Artist<br>
           Creative Techie<br>
           Photog<br>
-          10 years experience<br>
+          <span id="years">{datetime.date.today().year - CAREER_START}</span> years experience<br>
           Brooklyn, NY
           <div class="online"><svg viewBox="0 0 10 14" aria-hidden="true"><circle cx="5" cy="2.5" r="2.2" fill="#f60"/><path d="M1 13l1.5-6H1l1-3h6l1 3H7.5L9 13H6.5L5 9l-1.5 4z" fill="#f60"/></svg>Online (probably) Now!</div>
           Last Login:<br><span id="lastlogin"></span>
@@ -456,6 +457,8 @@ td.lab{{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}}
 (() => {{
   // Last Login is always today, in the visitor's own local date, like he never logs off
   const d = new Date();
+  // Years of experience: this year minus the year he started working professionally
+  document.getElementById('years').textContent = d.getFullYear() - {CAREER_START};
   document.getElementById('lastlogin').textContent = (d.getMonth() + 1) + '/' + d.getDate() + '/' + d.getFullYear();
   // Comment dates: spread back from today so they look fresh
   document.querySelectorAll('.cmt .when').forEach((el, i) => {{
