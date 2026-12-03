@@ -20,12 +20,17 @@ EMAIL = 'mahedewan@gmail.com'
 LINKEDIN = 'https://linkedin.com/in/mahedewan'
 
 # ---- Card content (edit here) ----
-TITLE = 'My Mahe ID'
-TERM = 'FA 2026'
-ROLE = 'Pretty Cool Guy'
-NAME = 'DEWAN, MAHE'
+# Placeholder lorem ipsum for now (was: My Mahe ID / FA 2026 / Pretty Cool Guy /
+# DEWAN, MAHE / WORK / RESUME / Emergency Hire / Main / Logout)
+TITLE = 'Lorem Ipsum'
+TERM = 'LO 2026'
+ROLE = 'Ipsum Dolor'
+NAME = 'SIT, AMET'
+BACK, OUT_LABEL = 'Dolor', 'Amet'
+BTN_L, BTN_R = 'LOREM', 'IPSUM'
+FOOT = 'Consectetur Elit'
 # The line under the clock; the two "links" are just styled text
-NOTE = ('Need a virtual production lead?', ['Email Mahe', 'LinkedIn'])
+NOTE = ('Sed do eiusmod tempor incididunt?', ['Ut Labore', 'Dolore'])
 
 page = f'''<!DOCTYPE html>
 <!--
@@ -118,9 +123,9 @@ img{{-webkit-user-drag:none;pointer-events:none}}
 <body>
 <div class="app">
   <header class="top">
-    <span class="back"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Main</span>
+    <span class="back"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{BACK}</span>
     <h1>{TITLE}</h1>
-    <span class="out">Logout</span>
+    <span class="out">{OUT_LABEL}</span>
   </header>
 
   <main class="card">
@@ -138,13 +143,13 @@ img{{-webkit-user-drag:none;pointer-events:none}}
   </main>
 
   <nav class="btns">
-    <span class="bt">WORK</span>
+    <span class="bt">{BTN_L}</span>
     <span class="sq" aria-hidden="true"><svg viewBox="0 0 38 38"><rect x="2" y="2" width="34" height="34" fill="none" stroke="#000" stroke-width="3"/><path d="M19 2h17v34H19z"/></svg></span>
-    <span class="bt">RESUME</span>
+    <span class="bt">{BTN_R}</span>
   </nav>
 
   <footer class="foot">
-    <span class="em">Emergency Hire</span>
+    <span class="em">{FOOT}</span>
     <span aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0" fill="#fff"/></svg></span>
     <span aria-label="About Mahe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M9.2 9.3a2.9 2.9 0 1 1 3.9 2.7c-.7.3-1.1.9-1.1 1.6v.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.4" fill="#fff"/></svg></span>
     <span aria-label="Resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L2 13.7v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg></span>
