@@ -57,7 +57,12 @@ page = f'''<!DOCTYPE html>
 :root{{--bar:#14292e;--btn:#5b2b62;--ink:#000;--bg:#fff}}
 *{{box-sizing:border-box}}
 html,body{{margin:0;height:100%}}
-body{{background:#e9e9ee;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}}
+/* The page's backdrop is the bar color, so when a phone overscrolls (pulls
+   past the top or bottom) the dark top and bottom bars seem to carry on past
+   the screen edge instead of showing a gap. On wide screens the sides of the
+   phone-width column stay light gray. */
+html{{background:var(--bar)}}
+body{{background:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}}
 /* No links on this page (it's a prop, shown during a game): the "links" are
    plain text, so a stray tap can't leave. Right-click, selection, and
    long-press work as usual. */
@@ -115,6 +120,7 @@ body{{background:#e9e9ee;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Te
 .foot span svg{{width:30px;height:30px;display:block}}
 
 
+@media (min-width:481px){{body{{background:#e9e9ee}}}}
 @media (max-width:360px){{.term{{font-size:30px}}.role{{font-size:22px}}.name{{font-size:27px}}.clock{{font-size:54px}}}}
 </style>
 </head>
