@@ -339,7 +339,7 @@ body.bg-on .tags{color:#222}
 
 /* ---- Navigation + tabs ------------------------------------------------- */
 /* Sticky, translucent bar: logo + name on the left, tabs on the right. The
-   tab buttons swap which <section> is shown; the active tab is filled black. */
+   tab buttons swap which <section> is shown; the active tab is bold and underlined. */
 .site-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .site-nav .in{max-width:1180px;margin:0 auto;padding:20px 32px;display:flex;align-items:center;gap:20px;transition:padding .35s ease}
 .site-nav .mark{font-weight:600;font-size:21px;transition:font-size .35s ease,gap .35s ease;text-decoration:none;margin-right:auto;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:10px}
@@ -371,7 +371,12 @@ a.tab{text-decoration:none}
 a.tab:hover{color:var(--ink)}
 .tab{appearance:none;border:0;background:none;font:inherit;font-size:19px;font-weight:400;color:var(--mute);padding:8px 15px;border-radius:8px;cursor:pointer}
 .tab:hover{color:var(--ink)}
-.tab[aria-selected="true"]{color:var(--bg);background:var(--ink);font-weight:500}
+/* Active tab: bold and underlined, in full black. A hidden bold copy of each
+   label (::after, from data-label) reserves the bold width, so switching tabs
+   doesn't nudge the others sideways. */
+.tab{display:inline-flex;flex-direction:column;align-items:center}
+.tab::after{content:attr(data-label);height:0;overflow:hidden;visibility:hidden;font-weight:700;pointer-events:none}
+.tab[aria-selected="true"]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 /* Keyboard focus: a blue outline on everything clickable (mouse clicks don't show it) */
 .tab:focus-visible,.card-media:focus-visible,.filters button:focus-visible,.btn:focus-visible,.lb-close:focus-visible,.ticker-tag:focus-visible{outline:2px solid var(--link);outline-offset:3px}
 /* The bar starts a size up at the top of the page and settles to its
@@ -1416,10 +1421,10 @@ page = f'''<!DOCTYPE html>
       <!-- work / resume switch in place; "about" is a separate page (/about/) -->
       <div class="tabs">
       <div class="tablist" role="tablist" aria-label="Sections">
-        <button class="tab" role="tab" id="t-work" data-tab="work" aria-controls="work" aria-selected="true">work</button>
-{'        <button class="tab" role="tab" id="t-reel" data-tab="reel" aria-controls="reel" aria-selected="false" tabindex="-1">reel</button>' + chr(10) if SHOW_REEL else ''}        <button class="tab" role="tab" id="t-resume" data-tab="resume" aria-controls="resume" aria-selected="false" tabindex="-1">resume</button>
+        <button class="tab" role="tab" id="t-work" data-tab="work" aria-controls="work" aria-selected="true" data-label="work">work</button>
+{'        <button class="tab" role="tab" id="t-reel" data-tab="reel" aria-controls="reel" aria-selected="false" tabindex="-1" data-label="reel">reel</button>' + chr(10) if SHOW_REEL else ''}        <button class="tab" role="tab" id="t-resume" data-tab="resume" aria-controls="resume" aria-selected="false" tabindex="-1" data-label="resume">resume</button>
       </div>
-        <a class="tab" href="/about/">about</a>
+        <a class="tab" href="/about/" data-label="about">about</a>
       </div>
     </div>
   </nav>

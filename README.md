@@ -3,8 +3,8 @@
 Portfolio and resume of Mahe Dewan, Emmy Award-winning technical artist and
 virtual production specialist. Live at **[mahe-has-a.website](https://mahe-has-a.website)**.
 
-**Latest update (Dec 2, 2026):** The about page now has a see-through, slowly
-drifting "UNDER CONSTRUCTION" pattern over the whole page.
+**Latest update (Dec 2, 2026):** The site's top bar now marks the current tab
+(work, resume) in bold with an underline, in place of the filled black button.
 
 ## What's here
 
