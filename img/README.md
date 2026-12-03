@@ -10,6 +10,7 @@ Images used across the site.
 | `favicon-32.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Browser tab and home-screen icons (also `../favicon.ico`) | By hand, from the color logo |
 | `og-logo.jpg` | Preview image when a link is shared (1200x630) | By hand, logo on black |
 | `mahe.webp` | Portrait, used for the IM chat window's buddy picture on the about page | By hand, cropped to 4:5 |
+| `id-photo.webp` | The photo on the hidden My Mahe ID page | By hand, center crop of the three-shot panorama |
 | `about-1.webp` … `about-3.webp` | The about page's photo carousel, in order (400px squares) | By hand, square crops of the originals |
 | `hand.svg` | Pixel pointing hand on the card buttons | By hand, redrawn pixel-for-pixel as vector squares |
 

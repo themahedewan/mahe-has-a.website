@@ -22,6 +22,7 @@ python3 one.py        # 1-page resume -> out/Mahe_Dewan_Resume_Letter.html
 python3 pdfs.py       # both HTML files -> out/Mahe_Dewan_CV.pdf (Legal, 2 pp) + out/Mahe_Dewan_Resume_Letter.pdf (Letter, 1 p)
 python3 site.py       # the website: index.html, resume/index.html, img/<card>.webp, copies the PDFs in
 python3 mahespace.py  # the about page: about/index.html
+python3 mahe_id.py    # hidden page: bc-id/index.html
 ```
 
 Then update the "Latest update" line at the top of the repo's main
@@ -40,6 +41,7 @@ then `playwright install chromium`).
 | `pdfs.py` | Prints both resumes to PDF with headless Chromium (Playwright). |
 | `site.py` | Builds the website: projects (`P`), dates for filter sorting (`DATES`), reviews, company card colors, plus all the site's CSS and JavaScript as commented sections. |
 | `img2html.py` | Turns a still into a pure-HTML pixel mosaic, used for the hover "pixel pulse" on the project cards. |
+| `mahe_id.py` | Hidden /bc-id page: "My Mahe ID", a parody phone ID card (mobile). |
 | `paths.py` | Where things live: `build/`, `build/out/`, and the site root. Every script imports it. |
 | `rebuild.sh` | Runs the whole chain in order. |
 | `mahespace.py` | The about page (/about): a 2006-style "MaheSpace" profile with the draggable IM chat window. |
