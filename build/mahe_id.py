@@ -78,14 +78,17 @@ img{{-webkit-user-drag:none;pointer-events:none}}
 .role{{margin:2px 0 0;font-size:32px;font-weight:700;line-height:1.1}}
 .name{{margin:auto 0;padding:28px 0;font-size:32px;font-weight:700;letter-spacing:-.3px}}
 
-/* Live clock over two color bars. The bars' colors drift through the site's
-   gradient palette (see script), and the clock ticks every second.
+/* Live clock over three color blocks. Each page load picks three different
+   colors from the site's palette (see script); every block fades to white and
+   back over 3 seconds, on a loop, and the clock ticks every second.
    The strip spans the full screen width (it cancels the card's side padding)
    and clips what hangs off it, so the clock can glide edge to edge. */
 .check{{position:relative;height:104px;margin:0 -16px 8px;align-self:stretch;overflow:hidden}}
-.check .b{{position:absolute;top:0;bottom:0;width:29%;transition:background-color 2s linear}}
+.check .b{{position:absolute;top:0;bottom:0;width:calc((100% - 32px) / 3);background-color:var(--c);animation:fade 3s ease-in-out infinite}}
 .check .b1{{left:16px}}
-.check .b2{{left:calc(16px + 29%)}}
+.check .b2{{left:calc(16px + (100% - 32px) / 3)}}
+.check .b3{{left:calc(16px + (100% - 32px) * 2 / 3)}}
+@keyframes fade{{50%{{background-color:#fff}}}}
 /* The clock ping-pongs left to right and back at a steady speed, 3.5s per
    crossing. At each end it overshoots the
    screen edge by about half a digit (.35em), so the first digit is cut off on
@@ -128,7 +131,7 @@ img{{-webkit-user-drag:none;pointer-events:none}}
     <p class="name">{NAME}</p>
 
     <div class="check" aria-hidden="true">
-      <span class="b b1" id="b1"></span><span class="b b2" id="b2"></span>
+      <span class="b b1"></span><span class="b b2"></span><span class="b b3"></span>
       <span class="clock" id="clock">00:00:00</span>
     </div>
     <p class="note">{NOTE[0]}<br>{' or '.join(f'<span class="lk">{t}</span>' for t in NOTE[1])}</p>
@@ -156,12 +159,12 @@ img{{-webkit-user-drag:none;pointer-events:none}}
   const tick = () => {{ const d = new Date(); clock.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); }};
   tick(); setInterval(tick, 1000);
 
-  // Color bars: step through the site's gradient colors, one pair at a time
-  const C = ['#ee7752', '#e73c7e', '#23a6d5', '#23d5ab', '#9b8cf0', '#c9b8a8'];
-  const b1 = document.getElementById('b1'), b2 = document.getElementById('b2');
-  let k = 0;
-  const step = () => {{ b1.style.backgroundColor = C[k % C.length]; b2.style.backgroundColor = C[(k + 2) % C.length]; k++; }};
-  step(); setInterval(step, 4000);
+  // Color blocks: three different colors from the site's palette, picked at
+  // random on each load (the background gradient + the company card colors)
+  const C = ['#ee7752', '#e73c7e', '#23a6d5', '#23d5ab', '#ff6df0', '#6bffdc',
+             '#ac2f3e', '#b792d6', '#3b85cd', '#9e917e', '#212f44'];
+  for (let i = C.length - 1; i > 0; i--) {{ const j = Math.floor(Math.random() * (i + 1)); [C[i], C[j]] = [C[j], C[i]]; }}
+  document.querySelectorAll('.check .b').forEach((b, i) => b.style.setProperty('--c', C[i]));
 
 }})();
 </script>

@@ -2,7 +2,7 @@
 
 Hidden page at /bc-id: "My Mahe ID", a parody phone ID card made for mobile.
 It borrows the layout of a campus app's digital ID (photo, term, role, name,
-a live clock over shifting color bars) but it's Mahe's own joke card: his
+a live clock over three fading color blocks) but it's Mahe's own joke card: his
 photo, name, and logo colors. It's a prop for a game, so nothing on it is
 clickable. Not linked
 from anywhere, and search engines are asked not to index it.
