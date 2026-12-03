@@ -86,10 +86,11 @@ img{{-webkit-user-drag:none;pointer-events:none}}
 .check .b{{position:absolute;top:0;bottom:0;width:29%;transition:background-color 2s linear}}
 .check .b1{{left:16px}}
 .check .b2{{left:calc(16px + 29%)}}
-/* The clock ping-pongs left to right and back. At each end it overshoots the
+/* The clock ping-pongs left to right and back at a steady speed, 3.5s per
+   crossing. At each end it overshoots the
    screen edge by about half a digit (.35em), so the first digit is cut off on
    the left and the last digit on the right. */
-.clock{{position:absolute;left:0;top:50%;animation:pingpong 7s ease-in-out infinite alternate;font-size:66px;font-weight:300;letter-spacing:1px;color:#fff;
+.clock{{position:absolute;left:0;top:50%;animation:pingpong 3.5s linear infinite alternate;font-size:66px;font-weight:300;letter-spacing:1px;color:#fff;
   -webkit-text-stroke:1.5px #888;paint-order:stroke fill;font-variant-numeric:tabular-nums;white-space:nowrap}}
 @keyframes pingpong{{from{{left:0;transform:translate(-.35em,-50%)}}to{{left:100%;transform:translate(calc(-100% + .35em),-50%)}}}}
 
