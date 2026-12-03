@@ -58,11 +58,9 @@ page = f'''<!DOCTYPE html>
 *{{box-sizing:border-box}}
 html,body{{margin:0;height:100%}}
 body{{background:#e9e9ee;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}}
-/* Nothing on this page is clickable (it's a prop, shown during a game): the
-   "links" are plain text, and long-press menus, text selection, and image
-   dragging are off so a stray touch can't open anything. */
-html{{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}}
-img{{-webkit-user-drag:none;pointer-events:none}}
+/* No links on this page (it's a prop, shown during a game): the "links" are
+   plain text, so a stray tap can't leave. Right-click, selection, and
+   long-press work as usual. */
 
 /* The "screen": a phone-width column, full height, laid out top to bottom */
 .app{{max-width:480px;min-height:100%;min-height:100dvh;margin:0 auto;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}}
