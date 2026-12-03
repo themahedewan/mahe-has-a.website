@@ -74,13 +74,19 @@ a{{color:inherit}}
 .name{{margin:auto 0;padding:28px 0;font-size:32px;font-weight:700;letter-spacing:-.3px}}
 
 /* Live clock over two color bars. The bars' colors drift through the site's
-   gradient palette (see script), and the clock ticks every second. */
-.check{{position:relative;width:100%;height:104px;margin:0 0 8px}}
-.check .b{{position:absolute;top:0;bottom:0;width:31%;transition:background-color 2s linear}}
-.check .b1{{left:0}}
-.check .b2{{left:31%}}
-.clock{{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:66px;font-weight:300;letter-spacing:1px;color:#fff;
-  -webkit-text-stroke:1.5px #888;paint-order:stroke fill;font-variant-numeric:tabular-nums}}
+   gradient palette (see script), and the clock ticks every second.
+   The strip spans the full screen width (it cancels the card's side padding)
+   and clips what hangs off it, so the clock can glide edge to edge. */
+.check{{position:relative;height:104px;margin:0 -16px 8px;align-self:stretch;overflow:hidden}}
+.check .b{{position:absolute;top:0;bottom:0;width:29%;transition:background-color 2s linear}}
+.check .b1{{left:16px}}
+.check .b2{{left:calc(16px + 29%)}}
+/* The clock ping-pongs left to right and back. At each end it overshoots the
+   screen edge by about half a digit (.35em), so the first digit is cut off on
+   the left and the last digit on the right. */
+.clock{{position:absolute;left:0;top:50%;animation:pingpong 7s ease-in-out infinite alternate;font-size:66px;font-weight:300;letter-spacing:1px;color:#fff;
+  -webkit-text-stroke:1.5px #888;paint-order:stroke fill;font-variant-numeric:tabular-nums;white-space:nowrap}}
+@keyframes pingpong{{from{{left:0;transform:translate(-.35em,-50%)}}to{{left:100%;transform:translate(calc(-100% + .35em),-50%)}}}}
 
 .note{{font-size:13px;line-height:1.35;margin:4px 0 14px}}
 .note a{{color:#1a55d6}}
