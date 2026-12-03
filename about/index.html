@@ -49,8 +49,8 @@ a:hover{text-decoration:underline}
 .sitetabs a{display:block;padding:5px 16px 4px;font:bold 12px Arial,Helvetica,sans-serif;color:#dfe9fb;text-decoration:none;border:1px solid #6f95d6;border-bottom:0;border-radius:6px 6px 0 0;background:linear-gradient(#4f7fd0,#2552ad)}
 .sitetabs a:hover{color:#fff;background:linear-gradient(#6a94dd,#3463bf);text-decoration:none}
 .sitetabs a[aria-current]{color:#fff;background:#7aa7d9;border-color:#9cbfe8;text-shadow:0 1px #3d6aa8;padding-bottom:5px;margin-bottom:-1px}
-.nav{background:linear-gradient(#7aa7d9,#5b8ccc);border-top:1px solid #9cbfe8;border-bottom:1px solid #3d6aa8;padding:5px 6px;text-align:center;color:#fff;font:13px Arial,Helvetica,sans-serif}
-.nav a{color:#fff;padding:0 3px}
+/* The light blue bar under the header: now just a strip for the tabs to rest on */
+.nav{background:linear-gradient(#7aa7d9,#5b8ccc);border-top:1px solid #9cbfe8;border-bottom:1px solid #3d6aa8;height:10px}
 
 /* ---- Columns ---- */
 .cols{display:flex;justify-content:space-between;padding:12px 10px 0 28px}
@@ -59,15 +59,21 @@ a:hover{text-decoration:underline}
 
 /* Name card */
 .name{font-size:17px;font-weight:bold;margin:2px 0 8px}
-.idcard{display:flex;gap:14px}
-.idcard img{width:170px;height:170px;object-fit:cover;object-position:50% 20%;display:block}
+.idcard{display:flex;gap:14px;margin:0 0 16px}
+/* Photo carousel (see the markup and script) */
+.ig{width:170px;flex:none}
+.ig-view{width:170px;height:170px;overflow:hidden;background:#000}
+.ig-track{display:flex;transition:transform .55s ease}
+.ig-track img{width:170px;height:170px;flex:none;object-fit:cover;display:block}
+.ig-dots{display:flex;justify-content:center;gap:5px;margin-top:6px}
+.ig-dots button{appearance:none;border:0;padding:0;width:6px;height:6px;border-radius:50%;background:#c7c7c7;cursor:pointer}
+.ig-dots button[aria-selected=true]{background:#3897f0}
+@media (prefers-reduced-motion:reduce){.ig-track{transition:none}}
 .idcard .facts{font-size:12px;line-height:1.3}
 .online{display:flex;align-items:center;gap:3px;color:#33a333;font-size:10px;margin:14px 0}
 .online svg{width:10px;height:14px}
 .online svg{animation:wave 1s steps(2,start) infinite}
 @keyframes wave{50%{transform:translateY(-1px)}}
-.viewmy{margin:10px 0 14px 16px;font-weight:bold}
-.viewmy a{font-weight:bold}
 
 /* Blue-header boxes (left) */
 .box{border:1px solid #6699cc;margin:0 0 18px}
@@ -84,6 +90,7 @@ td.lab{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}
 .yrs{white-space:nowrap;width:96px;color:#333}
 
 /* Right column */
+.network a{text-decoration:underline}
 .network{border:2px solid #333;margin:0 0 14px;padding:24px 0;text-align:center;font-size:17px;font-weight:bold}
 .blog h3{font-size:12px;margin:0 0 12px}
 .blog p{margin:0 0 12px;line-height:1.35}
@@ -172,7 +179,7 @@ td.lab{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}
       <div class="srch">
         <form action="https://www.google.com/search" target="_blank">
           <span>Search:</span><input type="text" name="q" value="Mahe Dewan" aria-label="Search"><button type="submit">Search</button>
-          <span class="help"><a href="mailto:mahedewan@gmail.com">Help</a> | <a href="/">SignOut</a></span>
+          <span class="help"><a href="/" id="signout">SignOut</a></span>
         </form>
       </div>
       <!-- The main site's tabs, 2006 style: they sit on the blue menu bar, and the
@@ -182,14 +189,22 @@ td.lab{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}
       </nav>
     </div>
   </div>
-  <div class="nav"><a href="/">Home</a> | <a href="/">Browse</a> | <a href="https://www.google.com/search?q=Mahe+Dewan" target="_blank" rel="noopener">Search</a> | <a href="mailto:?subject=Check%20out%20Mahe&amp;body=http://www.mahe-has-a.website/about">Invite</a> | <a href="/">Film</a> | <a href="mailto:mahedewan@gmail.com">Mail</a> | <a href="/">Blog</a> | <a href="Mahe_Dewan_Resume.pdf" target="_blank" rel="noopener">Favorites</a> | <a href="https://linkedin.com/in/mahedewan" target="_blank" rel="noopener">Forum</a> | <a href="https://linkedin.com/in/mahedewan" target="_blank" rel="noopener">Groups</a> | <a href="/">Events</a> | <a href="/">Videos</a> | <a href="#music">Music</a> | <a href="/resume/">Classifieds</a></div>
+  <div class="nav" aria-hidden="true"></div>
 
   <div class="cols">
     <!-- ===== Left column ===== -->
     <div class="left">
       <h1 class="name">Mahe</h1>
       <div class="idcard">
-        <img src="img/mahe.webp" alt="Mahe Dewan">
+        <!-- Photo carousel: square photos that slide over every 5 seconds, with
+             dots underneath, like an early Instagram post. The first photo is
+             repeated at the end so the loop back to it is a seamless slide. -->
+        <div class="ig" id="ig">
+          <div class="ig-view"><div class="ig-track" id="ig-track">
+            <img src="img/about-1.webp" alt="Mahe Dewan, lit in red"><img src="img/about-2.webp" alt="Mahe in a hand-painted denim jacket" loading="lazy"><img src="img/about-3.webp" alt="Mahe crouching beside a small dog at night" loading="lazy"><img src="img/about-1.webp" alt="" aria-hidden="true">
+          </div></div>
+          <div class="ig-dots" role="tablist" aria-label="Photos"><button type="button" aria-label="Photo 1" aria-selected="true"></button><button type="button" aria-label="Photo 2"></button><button type="button" aria-label="Photo 3"></button></div>
+        </div>
         <div class="facts">
           ":-)"<br><br>
           Male<br>
@@ -198,10 +213,9 @@ td.lab{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}
           NEW YORK<br>
           United States
           <div class="online"><svg viewBox="0 0 10 14" aria-hidden="true"><circle cx="5" cy="2.5" r="2.2" fill="#f60"/><path d="M1 13l1.5-6H1l1-3h6l1 3H7.5L9 13H6.5L5 9l-1.5 4z" fill="#f60"/></svg>Online Now!</div>
-          Last Login:<br><span id="lastlogin">11/24/2026</span>
+          Last Login:<br><span id="lastlogin"></span>
         </div>
       </div>
-      <p class="viewmy">View My: <a href="/">Pics</a> | <a href="/">Videos</a></p>
 
       <div class="box contact">
         <h3>Contacting Mahe</h3>
@@ -225,7 +239,7 @@ td.lab{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}
 
     <!-- ===== Right column ===== -->
     <div class="right">
-      <div class="network">Mahe is in your extended network</div>
+      <div class="network">Mahe is in your extended <a href="https://linkedin.com/in/mahedewan" target="_blank" rel="noopener">network</a></div>
 
       <div class="blog">
         <h3>Mahe’s Latest Blog Entry [<a href="/">Subscribe to this Blog</a>]</h3>
@@ -308,7 +322,7 @@ td.lab{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}
 
 <script>
 (() => {
-  // Last Login is always "today", like he never logs off
+  // Last Login is always today, in the visitor's own local date, like he never logs off
   const d = new Date();
   document.getElementById('lastlogin').textContent = (d.getMonth() + 1) + '/' + d.getDate() + '/' + d.getFullYear();
   // Comment dates: spread back from today so they look fresh
@@ -316,6 +330,35 @@ td.lab{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}
     const t = new Date(Date.now() - (i * 3 + 1) * 86400000 - i * 3600e3 * 5);
     el.textContent = t.toLocaleString('en-US', {month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit'});
   });
+
+  // ---- SignOut: just goes back where they came from (or to the work page) ----
+  document.getElementById('signout').addEventListener('click', (ev) => {
+    if (history.length > 1) {
+      ev.preventDefault(); history.back();
+      setTimeout(() => { location.href = '/'; }, 600);   // if there was nothing to go back to
+    }
+  });
+
+  // ---- Photo carousel: hold each photo 5s, then slide to the next ----
+  {
+    const track = document.getElementById('ig-track'), dots = [...document.querySelectorAll('.ig-dots button')];
+    const N = dots.length, W = 170;
+    let i = 0, timer;
+    const show = (n, animate = true) => {
+      i = n; track.style.transition = animate ? '' : 'none';
+      track.style.transform = `translateX(${-i * W}px)`;
+      dots.forEach((d, k) => d.setAttribute('aria-selected', k === i % N));
+    };
+    // After sliding onto the repeated first photo, jump back to the real one unseen
+    track.addEventListener('transitionend', () => { if (i === N) show(0, false); });
+    const next = () => {
+      if (i >= N) { show(0, false); track.offsetWidth; }   // safety net if transitionend was missed
+      show(matchMedia('(prefers-reduced-motion: reduce)').matches ? (i + 1) % N : i + 1);
+    };
+    const start = () => { clearInterval(timer); timer = setInterval(next, 5000); };
+    dots.forEach((d, k) => d.addEventListener('click', () => { show(k); start(); }));
+    start();
+  }
 
   // ---- IM window: drag, minimize, close, reopen ----
   const im = document.getElementById('im'), bar = document.getElementById('im-drag'), tab = document.getElementById('im-tab');

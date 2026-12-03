@@ -3,8 +3,9 @@
 Portfolio and resume of Mahe Dewan, Emmy Award-winning technical artist and
 virtual production specialist. Live at **[mahe-has-a.website](https://mahe-has-a.website)**.
 
-**Latest update (Dec 2, 2026):** The about page's UNDER_CONSTRUCTION_ overlay is now
-set in regular Arial instead of a heavy black face.
+**Latest update (Dec 2, 2026):** About page refresh: a three-photo auto carousel
+replaces the single portrait, "network" links to LinkedIn, SignOut goes back, and
+the classic menu links, Help, and "View My" are gone.
 
 ## What's here
 
