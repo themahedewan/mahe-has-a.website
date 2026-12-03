@@ -2,8 +2,8 @@
 
 It borrows the familiar layout of a campus app's digital ID (header bar, photo,
 term, role, name, a live clock over two color bars, buttons along the bottom)
-but it's Mahe's own joke card: his name and photo, his logo's colors, his
-title, and buttons that lead around the website. It names no school and
+but it's Mahe's own joke card: his name and photo, his logo's colors, and
+his title. It's a prop for a game, so nothing on it is clickable. It names no school and
 copies no real ID's branding.
 
 Made for phones: one screen, full height. On a desktop it shows as a
@@ -24,7 +24,8 @@ TITLE = 'My Mahe ID'
 TERM = 'FA 2026'
 ROLE = 'Pretty Cool Guy'
 NAME = 'DEWAN, MAHE'
-NOTE = ('Need a virtual production lead?', [('Email Mahe', f'mailto:{EMAIL}'), ('LinkedIn', LINKEDIN)])
+# The line under the clock; the two "links" are just styled text
+NOTE = ('Need a virtual production lead?', ['Email Mahe', 'LinkedIn'])
 
 page = f'''<!DOCTYPE html>
 <!--
@@ -52,14 +53,18 @@ page = f'''<!DOCTYPE html>
 *{{box-sizing:border-box}}
 html,body{{margin:0;height:100%}}
 body{{background:#e9e9ee;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}}
-a{{color:inherit}}
+/* Nothing on this page is clickable (it's a prop, shown during a game): the
+   "links" are plain text, and long-press menus, text selection, and image
+   dragging are off so a stray touch can't open anything. */
+html{{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}}
+img{{-webkit-user-drag:none;pointer-events:none}}
 
 /* The "screen": a phone-width column, full height, laid out top to bottom */
 .app{{max-width:480px;min-height:100%;min-height:100dvh;margin:0 auto;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}}
 
 /* Top bar: back, title, logout. Padded for the phone's notch / status bar. */
 .top{{background:var(--bar);color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 14px 14px;font-size:19px}}
-.top a{{text-decoration:none;color:#fff}}
+.top span{{color:#fff}}
 .top .back{{display:flex;align-items:center;gap:6px}}
 .top .back svg{{width:12px;height:20px}}
 .top h1{{margin:0;font-size:19px;font-weight:600}}
@@ -89,18 +94,18 @@ a{{color:inherit}}
 @keyframes pingpong{{from{{left:0;transform:translate(-.35em,-50%)}}to{{left:100%;transform:translate(calc(-100% + .35em),-50%)}}}}
 
 .note{{font-size:13px;line-height:1.35;margin:4px 0 14px}}
-.note a{{color:#1a55d6}}
+.note .lk{{color:#1a55d6;text-decoration:underline}}
 
 /* Button row: two big buttons with the half-filled square between them (decoration only) */
 .btns{{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:stretch}}
-.btns a{{display:grid;place-items:center;background:var(--btn);color:#fff;text-decoration:none;font-weight:600;font-size:19px;letter-spacing:.3px;padding:16px 6px}}
+.btns .bt{{display:grid;place-items:center;background:var(--btn);color:#fff;text-decoration:none;font-weight:600;font-size:19px;letter-spacing:.3px;padding:16px 6px}}
 .btns .sq{{display:grid;place-items:center}}
 .btns .sq svg{{width:38px;height:38px}}
 
 /* Bottom bar */
 .foot{{background:var(--bar);color:#fff;display:flex;align-items:center;gap:22px;padding:16px 18px calc(env(safe-area-inset-bottom) + 18px)}}
-.foot .em{{flex:1;text-decoration:none;font-size:17px}}
-.foot a svg{{width:30px;height:30px;display:block}}
+.foot .em{{flex:1;font-size:17px}}
+.foot span svg{{width:30px;height:30px;display:block}}
 
 
 @media (max-width:360px){{.term{{font-size:38px}}.role,.name{{font-size:27px}}.clock{{font-size:54px}}}}
@@ -109,9 +114,9 @@ a{{color:inherit}}
 <body>
 <div class="app">
   <header class="top">
-    <a class="back" href="/" id="back"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Main</a>
+    <span class="back"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Main</span>
     <h1>{TITLE}</h1>
-    <a class="out" href="/">Logout</a>
+    <span class="out">Logout</span>
   </header>
 
   <main class="card">
@@ -125,30 +130,25 @@ a{{color:inherit}}
       <span class="b b1" id="b1"></span><span class="b b2" id="b2"></span>
       <span class="clock" id="clock">00:00:00</span>
     </div>
-    <p class="note">{NOTE[0]}<br>{' or '.join(f'<a href="{h}"' + (' target="_blank" rel="noopener"' if h.startswith('http') else '') + f'>{t}</a>' for t, h in NOTE[1])}</p>
+    <p class="note">{NOTE[0]}<br>{' or '.join(f'<span class="lk">{t}</span>' for t in NOTE[1])}</p>
   </main>
 
   <nav class="btns">
-    <a href="/">WORK</a>
+    <span class="bt">WORK</span>
     <span class="sq" aria-hidden="true"><svg viewBox="0 0 38 38"><rect x="2" y="2" width="34" height="34" fill="none" stroke="#000" stroke-width="3"/><path d="M19 2h17v34H19z"/></svg></span>
-    <a href="/resume/">RESUME</a>
+    <span class="bt">RESUME</span>
   </nav>
 
   <footer class="foot">
-    <a class="em" href="mailto:{EMAIL}?subject=Emergency%20Hire">Emergency Hire</a>
-    <a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0" fill="#fff"/></svg></a>
-    <a href="/about/" aria-label="About Mahe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M9.2 9.3a2.9 2.9 0 1 1 3.9 2.7c-.7.3-1.1.9-1.1 1.6v.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.4" fill="#fff"/></svg></a>
-    <a href="/resume/" aria-label="Resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L2 13.7v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg></a>
+    <span class="em">Emergency Hire</span>
+    <span aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0" fill="#fff"/></svg></span>
+    <span aria-label="About Mahe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M9.2 9.3a2.9 2.9 0 1 1 3.9 2.7c-.7.3-1.1.9-1.1 1.6v.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.4" fill="#fff"/></svg></span>
+    <span aria-label="Resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L2 13.7v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg></span>
   </footer>
 </div>
 
 <script>
 (() => {{
-  // "Main" goes back where they came from, or to the work page
-  document.getElementById('back').addEventListener('click', (ev) => {{
-    if (history.length > 1) {{ ev.preventDefault(); history.back(); setTimeout(() => {{ location.href = '/'; }}, 600); }}
-  }});
-
   // Live clock (24-hour, the visitor's local time)
   const clock = document.getElementById('clock');
   const pad = (n) => String(n).padStart(2, '0');
