@@ -80,11 +80,11 @@ img{{-webkit-user-drag:none;pointer-events:none}}
 
 /* Live clock over three color blocks. Each page load picks three different
    colors from the site's palette (see script); every block fades to white and
-   back over 3 seconds, on a loop, and the clock ticks every second.
+   back over 6 seconds, on a loop, and the clock ticks every second.
    The strip spans the full screen width (it cancels the card's side padding)
    and clips what hangs off it, so the clock can glide edge to edge. */
 .check{{position:relative;height:104px;margin:0 -16px 8px;align-self:stretch;overflow:hidden}}
-.check .b{{position:absolute;top:0;bottom:0;width:calc((100% - 32px) / 3);background-color:var(--c);animation:fade 3s ease-in-out infinite}}
+.check .b{{position:absolute;top:0;bottom:0;width:calc((100% - 32px) / 3);background-color:var(--c);animation:fade 6s ease-in-out infinite}}
 .check .b1{{left:16px}}
 .check .b2{{left:calc(16px + (100% - 32px) / 3)}}
 .check .b3{{left:calc(16px + (100% - 32px) * 2 / 3)}}
