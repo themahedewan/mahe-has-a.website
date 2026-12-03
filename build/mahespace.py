@@ -1,7 +1,7 @@
 """Builds the about page, /about (the "about" tab on the main site).
 
 An about-me page styled closely on a 2006 social-network profile, rebranded
-"MaheSpace" (own name, own logo, tagline "a place for hiring Mahe"; no real
+"MaheSpace" (own name, own logo, tagline "a place about Mahe"; no real
 brand marks). It reuses the site's real content: the summary as "About me",
 recent projects as blog entries and the Top 8, and the reviews as friends'
 comments. Text still to be written is lorem ipsum.
@@ -304,7 +304,7 @@ td.lab{{background:#b1d0f0;color:#336699;font-weight:bold;width:96px}}
 <div class="wrap">
   <!-- ===== Header ===== -->
   <div class="top">
-    <a class="brand" href="/"><img src="img/logo.webp" alt=""><b>About Mahe<small>a place for hiring Mahe</small></b></a>
+    <a class="brand" href="/"><img src="img/logo.webp" alt=""><b>About Mahe<small>a place about Mahe</small></b></a>
     <div class="topr">
       <div class="srch">
         <form action="https://www.google.com/search" target="_blank">
