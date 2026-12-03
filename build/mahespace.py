@@ -123,9 +123,9 @@ comments = ''.join(
     f'<tr><td class="who"><a href="/">{e(w)}</a>{AVATAR}</td><td class="txt"><b class="when"></b><p>{e(q)}</p></td></tr>'
     for q, w in COMMENTS)
 
-# Rows for the "UNDER CONSTRUCTION" overlay: each row is the phrase repeated
+# Rows for the "UNDER CONSTRUCTION" overlay: each row is UNDER_CONSTRUCTION_ repeated
 # (twice the length needed, for a seamless loop)
-UC_ROWS = ''.join('<div class="uc-row">' + 'UNDER CONSTRUCTION \u2022 ' * 16 + '</div>' for _ in range(16))
+UC_ROWS = ''.join('<div class="uc-row">' + 'UNDER_CONSTRUCTION_' * 16 + '</div>' for _ in range(16))
 
 # The classic menu bar, every item pointed somewhere real on the site
 # (Classifieds -> the resume, since he's for hire; Music -> the Top 8)
